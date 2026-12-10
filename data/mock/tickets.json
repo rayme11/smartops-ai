@@ -1,0 +1,20 @@
+[
+  {
+    "id": "INC-1001",
+    "title": "Auth API 504 Gateway Timeout",
+    "description": "Users intermittently receive HTTP 504 responses when signing in. The issue began after a rise in authentication traffic.",
+    "severity": "high",
+    "status": "open",
+    "service": "auth-api",
+    "createdAt": "2026-12-10T14:15:00Z"
+  },
+  {
+    "id": "INC-1002",
+    "title": "Checkout Latency Spike",
+    "description": "Checkout requests are taking several seconds longer than normal, with elevated latency observed during peak traffic.",
+    "severity": "medium",
+    "status": "investigating",
+    "service": "checkout",
+    "createdAt": "2026-12-10T14:32:00Z"
+  }
+]
