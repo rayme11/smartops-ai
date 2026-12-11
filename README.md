@@ -1,107 +1,196 @@
 # SmartOps AI: Local-to-Azure Engineering Lab
 
-A hands-on lab for building an AI-assisted IT operations platform with Java Spring Boot, Python FastAPI, an MCP server, retrieval-augmented generation (RAG), Playwright, DeepEval, and Azure Container Apps. Start locally with mock data and free or low-cost services, then map each component to Azure.
+A chapter-based, hands-on lab for building an AI-assisted IT operations platform with Java Spring Boot, Python FastAPI, an MCP server, RAG, Playwright, DeepEval, and Azure Container Apps. The repository root is the project home page; application code stays in `services/`, sample data in `data/`, and step-by-step lessons in `docs/chapters/`.
 
-## 1. Architecture at a glance
-
-### Local and Azure 1-to-1 comparison
+## Project architecture
 
 ```mermaid
 flowchart LR
-    subgraph Local["Local development"]
-        LUser[User / Browser]
-        LJava[Java Spring Boot]
-        LPython[Python FastAPI]
-        LVector[Local ChromaDB]
-        LData[Mock tickets and runbooks]
-        LMCP[MCP Server]
-        LLM[Groq / Gemini / OpenRouter]
-        LUser --> LJava --> LPython
-        LPython --> LVector
-        LVector --- LData
-        LPython --> LMCP --> LLM
-    end
+    User[User / Browser]
+    Java[Java Spring Boot]
+    Python[Python FastAPI]
+    Retrieval[Local retrieval store]
+    Data[Mock tickets and runbooks]
+    MCP[MCP server]
+    Model[Selected LLM provider]
 
-    subgraph Azure["Azure lab deployment"]
-        AUser[User / Browser]
-        AJava[Azure Container Apps: Java]
-        APython[Azure Container Apps: Python]
-        AVector[Azure AI Search or managed vector store]
-        AData[Azure Blob Storage]
-        AMCP[Azure Container Apps: MCP]
-        AModel[Azure OpenAI or selected model provider]
-        AUser --> AJava --> APython
-        APython --> AVector
-        AVector --- AData
-        APython --> AMCP --> AModel
-    end
-
-    LUser -. equivalent entry point .-> AUser
-    LJava -. equivalent service .-> AJava
-    LPython -. equivalent service .-> APython
-    LVector -. equivalent retrieval .-> AVector
-    LData -. equivalent source data .-> AData
-    LMCP -. equivalent tool service .-> AMCP
-    LLM -. equivalent model endpoint .-> AModel
+    User --> Java --> Python
+    Python --> Retrieval
+    Retrieval --- Data
+    Python --> MCP --> Model
 ```
 
-### End-to-end request sequence
+In the Azure phase, the services can be mapped to Azure Container Apps, Azure AI Search, Blob Storage, and an approved model endpoint. Azure deployment instructions belong in the corresponding chapter guide; no Azure resources are needed for the initial local chapters.
+
+## Learning path and progress
+
+Use the root tracker as the single progress source. Each chapter guide contains its own detailed lesson and links to the code it changes.
+
+### Phase 1 - Local foundations
+
+- [ ] 1.1 - Inspect starter data and configure the local environment - [Chapter guide](docs/chapters/phase-1-local-foundations/1.1-local-setup/README.md)
+- [ ] 1.2 - Build the Java Spring Boot service and expose a health endpoint - [Chapter guide](docs/chapters/phase-1-local-foundations/1.2-java-health/README.md)
+- [ ] 1.3 - Build the Python FastAPI service and connect it to Java - guide added when this chapter starts
+
+### Phase 2 - Retrieval and tools
+
+- [ ] 2.1 - Load mock tickets and runbooks into a local retrieval store
+- [ ] 2.2 - Add grounded RAG responses to Python
+- [ ] 2.3 - Add MCP tools and connect them to the agent workflow
+
+### Phase 3 - Quality and evaluation
+
+- [ ] 3.1 - Add Playwright API tests
+- [ ] 3.2 - Add Playwright UI tests
+- [ ] 3.3 - Create DeepEval cases and evaluate response quality
+
+### Phase 4 - Azure deployment
+
+- [ ] 4.1 - Containerize and verify each service locally
+- [ ] 4.2 - Deploy services to Azure Container Apps
+- [ ] 4.3 - Verify cloud behavior, review costs, and tear down lab resources
+
+## Repository map
+
+```text
+README.md                         # Project overview, progress, and navigation
+docs/chapters/                    # One lesson README per chapter
+services/java-core/               # Java service source, tests, and service guide
+services/python-agent/            # Python agent source
+services/mcp-server/              # MCP server source
+data/mock/                        # Sample incident data
+data/runbooks/                    # Sample operational runbooks
+infra/azure/                      # Azure deployment artifacts
+```
+
+Chapter guides teach and implement one milestone. A service-level README, such as [Java Core service guide](services/java-core/README.md), documents how to run and operate that service after its chapter.
+
+## Chapter branch workflow
+
+Keep `main` as the integrated, demo-ready project. Work on one chapter branch at a time; include that chapter's guide, service changes, and any root navigation/progress update in the same branch and pull request.
 
 ```mermaid
-sequenceDiagram
-    actor User
-    participant Java as Java Spring Boot
-    participant Python as Python FastAPI
-    participant RAG as RAG / vector store
-    participant MCP as MCP Server
-    participant LLM as LLM provider
+flowchart LR
+    Main[main]
+    Chapter[chapter branch]
+    Guide[Chapter README]
+    Service[Service code and tests]
+    PR[Pull request]
 
-    User->>Java: Ask about an incident
-    Java->>Python: Forward question and context
-    Python->>RAG: Retrieve relevant tickets and runbooks
-    RAG-->>Python: Relevant context
-    Python->>MCP: Request approved operational tools/context
-    MCP-->>Python: Tool results
-    Python->>LLM: Prompt with question, retrieved context, and tool results
-    LLM-->>Python: Grounded response
-    Python-->>Java: Response and supporting details
-    Java-->>User: Display answer
+    Main --> Chapter
+    Chapter --> Guide
+    Chapter --> Service
+    Guide --> PR
+    Service --> PR
+    PR --> Main
 ```
 
-## 2. Live Progress Tracker
+### First chapter on a fresh checkout
 
-Mark each step `[x]` when it is complete. Tutors should check this section and inspect `services/` before continuing.
+**PowerShell**
 
-### Phase 1 — Local foundations
-- [ ] 1.1 — Inspect the starter data and configure the local development environment
-- [ ] 1.2 — Build the Java Spring Boot service and expose a health endpoint
-- [ ] 1.3 — Build the Python FastAPI service and connect it to the Java service
+```powershell
+git clone https://github.com/rayme11/smartops-ai.git
+Set-Location smartops-ai
+git switch -c chapter-1.1-local-foundations
+```
 
-### Phase 2 — Retrieval and tools
-- [ ] 2.1 — Load mock tickets and runbooks into a local retrieval store
-- [ ] 2.2 — Add grounded RAG responses to the Python service
-- [ ] 2.3 — Add MCP tools and connect them to the agent workflow
+**Bash (macOS/Linux)**
 
-### Phase 3 — Quality and evaluation
-- [ ] 3.1 — Add Playwright API tests for the service workflow
-- [ ] 3.2 — Add Playwright UI tests for the user experience
-- [ ] 3.3 — Create DeepEval cases and evaluate response quality
+```bash
+git clone https://github.com/rayme11/smartops-ai.git
+cd smartops-ai
+git switch -c chapter-1.1-local-foundations
+```
 
-### Phase 4 — Azure deployment
-- [ ] 4.1 — Containerize and verify each service locally
-- [ ] 4.2 — Deploy the services to Azure Container Apps
-- [ ] 4.3 — Run cloud verification, review costs, and tear down lab resources
+### Start a later chapter after merging the previous pull request
 
-## 3. Switching between GitHub Copilot and Kilo Code
+Change the branch name to the chapter you are beginning. Do not create the next chapter from an unmerged branch unless you intentionally want stacked pull requests.
 
-Both tools should use the workspace instructions in `AGENTS.md`; GitHub Copilot also reads `.github/copilot-instructions.md`. Before switching tools, update the Live Progress Tracker to reflect the last completed step and save your work. Open the same project folder in the other tool, ask it to read the tracker and inspect `services/`, and continue from the first unchecked step. Keep instructions and progress in these shared files rather than relying on chat history.
+**PowerShell**
 
-## 4. Local setup
+```powershell
+git switch main
+git pull --ff-only
+git switch -c chapter-1.2-java-health
+```
 
-1. Copy `.env.example` to `.env` if you need to restore the local configuration template. The starter `.env` is intentionally populated with blank API keys.
-2. Set only the API key for the model provider you choose; `ACTIVE_PROVIDER` accepts `groq`, `google`, or `openrouter`.
-3. Use the sample incidents in `data/mock/tickets.json` and the database timeout guidance in `data/runbooks/database-timeout.md` as initial lab data.
-4. Follow the Live Progress Tracker one step at a time. Keep local validation and cloud credentials separate.
+**Bash (macOS/Linux)**
 
-The default goal is $0 or low-cost learning: use local mocks and free tiers where available. Azure Container Apps Consumption can incur usage charges; verify current pricing and tear down Azure resources after each lab.
+```bash
+git switch main
+git pull --ff-only
+git switch -c chapter-1.2-java-health
+```
 
+After completing the chapter, run its validation, commit the intended files, push the branch, and open a pull request. Merge the pull request before branching for the next chapter. If the branch already exists locally, use `git switch <branch-name>` instead of `git switch -c`.
+
+## Common local setup
+
+### Prerequisites
+
+- Git
+- JDK 25 for the Java service; the project includes Maven Wrapper scripts, so a separate Maven install is not required
+- PowerShell 5.1 or later on Windows; Bash or Zsh on macOS/Linux
+- Install Python, Node.js, Docker, and Azure CLI when their chapters introduce them
+
+Verify Git and Java:
+
+**PowerShell**
+
+```powershell
+git --version
+java -version
+javac -version
+```
+
+**Bash (macOS/Linux)**
+
+```bash
+git --version
+java -version
+javac -version
+```
+
+Set `JAVA_HOME` to the JDK root folder (not its `bin` folder). For a single JDK on Windows, set it once for your user:
+
+**PowerShell**
+
+```powershell
+$javacPath = (Get-Command javac.exe -ErrorAction Stop).Source
+$jdkHome = Split-Path (Split-Path $javacPath)
+[Environment]::SetEnvironmentVariable("JAVA_HOME", $jdkHome, "User")
+$env:JAVA_HOME = $jdkHome
+```
+
+Restart VS Code after setting the persistent user variable. For macOS/Linux persistence and project-specific Java setup, use the [Java health chapter guide](docs/chapters/phase-1-local-foundations/1.2-java-health/README.md).
+
+### Create local environment configuration
+
+From the repository root, copy `.env.example` only when `.env` does not already exist. This avoids overwriting local settings or keys.
+
+**PowerShell**
+
+```powershell
+if (-not (Test-Path .env)) {
+    Copy-Item .env.example .env
+}
+```
+
+**Bash (macOS/Linux)**
+
+```bash
+if [ ! -f .env ]; then
+    cp .env.example .env
+fi
+```
+
+Keep API keys blank until a chapter needs a model provider. `ACTIVE_PROVIDER` accepts `groq`, `google`, or `openrouter`. Never commit `.env`; Spring Boot does not automatically load this root `.env` file.
+
+## Switching between GitHub Copilot and Kilo Code
+
+Both tools should use the workspace instructions in `AGENTS.md`; GitHub Copilot also reads `.github/copilot-instructions.md`. Before switching tools, update the tracker above, save work on the active chapter branch, and ask the other tool to read this README and the current chapter guide. Keep progress and instructions in the repository rather than relying on chat history.
+
+## Cost guardrails
+
+Prefer local mocks and free tiers. Azure Container Apps Consumption can incur charges; check current pricing and tear down Azure resources after each lab.
