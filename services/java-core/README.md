@@ -1,6 +1,6 @@
 # SmartOps Java Core Service
 
-This service is the Java Spring Boot entry point for SmartOps AI. Its source and tests live under this folder; the learning steps for building it are in the [Chapter 1.2 guide](../../docs/chapters/phase-1-local-foundations/1.2-java-health/README.md).
+This service is the Java Spring Boot entry point for SmartOps AI. Its source and tests live under this folder; the learning steps are in the [Chapter 1.2 guide](../../docs/chapters/phase-1-local-foundations/1.2-java-health/README.md) and the [Chapter 1.3 guide](../../docs/chapters/phase-1-local-foundations/1.3-fastapi-java/README.md).
 
 ## Runtime
 
@@ -17,6 +17,29 @@ This service is the Java Spring Boot entry point for SmartOps AI. Its source and
 |---|---|---|
 | GET | `/api/health` | Application health and service message |
 | GET | `/actuator/health` | Spring Boot operational health |
+| GET | `/api/python/health` | Relays Python's `GET /health` response; Python must be running on port `8000` |
+
+### Java-to-Python health request flow
+
+The caller connects to Java on port `8080`. Spring routes the request to `PythonHealthController`, which uses `PythonServiceClient` to call FastAPI on port `8000`. The returned JSON is mapped to `PythonServiceHealthResponse` and sent back to the caller.
+
+```mermaid
+sequenceDiagram
+    actor User as PowerShell client
+    participant Controller as Spring Boot :8080
+    participant Client as PythonServiceClient
+    participant Python as FastAPI :8000
+
+    User->>Controller: GET /api/python/health
+    Note over Controller: PythonHealthController.java
+    Controller->>Client: getHealth()
+    Client->>Python: GET /health
+    Note over Python: services/python-agent/app/main.py
+    Python-->>Client: {"status":"UP","service":"smartops-python-agent"}
+    Note over Client: Deserialized as PythonServiceHealthResponse
+    Client-->>Controller: Health response record
+    Controller-->>User: JSON response
+```
 
 ## Build and run
 
@@ -59,6 +82,7 @@ Keep the application running and probe it from another terminal.
 ```powershell
 Invoke-RestMethod http://localhost:8080/api/health
 Invoke-RestMethod http://localhost:8080/actuator/health
+Invoke-RestMethod http://localhost:8080/api/python/health | ConvertTo-Json
 ```
 
 **Bash (macOS/Linux)**
@@ -66,6 +90,7 @@ Invoke-RestMethod http://localhost:8080/actuator/health
 ```bash
 curl --fail http://localhost:8080/api/health
 curl --fail http://localhost:8080/actuator/health
+curl --fail http://localhost:8080/api/python/health
 ```
 
-Stop the service with `Ctrl+C`. Local execution uses no Azure resources.
+The `/api/python/health` relay requires the Python service to be running; see the [Python Agent service guide](../python-agent/README.md). Stop each service with `Ctrl+C`. Local execution uses no Azure resources.

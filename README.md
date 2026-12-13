@@ -28,9 +28,9 @@ Use the root tracker as the single progress source. Each chapter guide contains 
 
 ### Phase 1 - Local foundations
 
-- [ ] 1.1 - Inspect starter data and configure the local environment - [Chapter guide](docs/chapters/phase-1-local-foundations/1.1-local-setup/README.md)
-- [ ] 1.2 - Build the Java Spring Boot service and expose a health endpoint - [Chapter guide](docs/chapters/phase-1-local-foundations/1.2-java-health/README.md)
-- [ ] 1.3 - Build the Python FastAPI service and connect it to Java - guide added when this chapter starts
+- [X] 1.1 - Inspect starter data and configure the local environment - [Chapter guide](docs/chapters/phase-1-local-foundations/1.1-local-setup/README.md)
+- [X] 1.2 - Build the Java Spring Boot service and expose a health endpoint - [Chapter guide](docs/chapters/phase-1-local-foundations/1.2-java-health/README.md)
+- [X] 1.3 - Build the Python FastAPI service and connect it to Java - [Chapter guide](docs/chapters/phase-1-local-foundations/1.3-fastapi-java/README.md)
 
 ### Phase 2 - Retrieval and tools
 
