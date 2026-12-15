@@ -1,2 +1,4 @@
 .env
 .venv/
+services/python-agent/.venv314/
+services/python-agent/.chroma/

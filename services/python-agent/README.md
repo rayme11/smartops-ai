@@ -1,6 +1,6 @@
 # SmartOps Python Agent Service
 
-This folder hosts the Python FastAPI service. The hands-on implementation lesson is the [Chapter 1.3 guide](../../docs/chapters/phase-1-local-foundations/1.3-fastapi-java/README.md).
+This folder hosts the Python FastAPI service. The hands-on implementation lessons are the [Chapter 1.3 guide](../../docs/chapters/phase-1-local-foundations/1.3-fastapi-java/README.md) and [Chapter 2.1 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md).
 
 ## Current API
 
@@ -33,10 +33,16 @@ services/python-agent/
   app/
     __init__.py
     main.py
+  tests/
+    test_main.py
   requirements.txt
 ```
 
-The test file `tests/test_main.py` is a chapter exercise to create; until it exists, `pytest` reports that no tests were collected. Follow the [Chapter 1.3 guide](../../docs/chapters/phase-1-local-foundations/1.3-fastapi-java/README.md) to create it.
+The test file `tests/test_main.py` checks the health endpoint. Chapter 2.1 adds a separate ingestion test and instructions for loading the repository's sample tickets and runbooks into local ChromaDB.
+
+## Chapter 2.1: local retrieval
+
+Follow the [Chapter 2.1 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md) to create the ingestion script, install ChromaDB in the Python 3.14 `.venv314` environment, and load local knowledge into the ignored `.chroma` data folder.
 
 ## Install dependencies
 

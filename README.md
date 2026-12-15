@@ -34,7 +34,7 @@ Use the root tracker as the single progress source. Each chapter guide contains 
 
 ### Phase 2 - Retrieval and tools
 
-- [ ] 2.1 - Load mock tickets and runbooks into a local retrieval store
+- [ ] 2.1 - Load mock tickets and runbooks into a local retrieval store - [Chapter guide](docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md)
 - [ ] 2.2 - Add grounded RAG responses to Python
 - [ ] 2.3 - Add MCP tools and connect them to the agent workflow
 
@@ -67,63 +67,73 @@ Chapter guides teach and implement one milestone. A service-level README, such a
 
 ## Chapter branch workflow
 
-Keep `main` as the integrated, demo-ready project. Work on one chapter branch at a time; include that chapter's guide, service changes, and any root navigation/progress update in the same branch and pull request.
+Keep `main` as the integrated, demo-ready project at the end of each phase. Within a phase, use one integration branch plus one branch per chapter. Merge each chapter into the phase integration branch; merge the integration branch into `main` only after the whole phase is complete.
 
 ```mermaid
 flowchart LR
-    Main[main]
-    Chapter[chapter branch]
-    Guide[Chapter README]
-    Service[Service code and tests]
-    PR[Pull request]
+    Main[main: last completed phase]
+    Phase[phase integration branch]
+    Chapter1[chapter branch]
+    Chapter2[next chapter branch]
 
-    Main --> Chapter
-    Chapter --> Guide
-    Chapter --> Service
-    Guide --> PR
-    Service --> PR
-    PR --> Main
+    Main --> Phase
+    Phase --> Chapter1
+    Chapter1 -->|merge after chapter| Phase
+    Phase --> Chapter2
+    Chapter2 -->|merge after chapter| Phase
+    Phase -->|merge when phase is complete| Main
 ```
 
-### First chapter on a fresh checkout
+### Start a new phase
 
-**PowerShell**
+Create the phase integration branch from the latest `main`, then create each chapter branch from that integration branch. For example, after Phase 1 is merged:
+
+```powershell
+git switch main
+git pull --ff-only
+git switch -c phase-2-retrieval-and-tools
+git switch -c chapter-2.1-local-retrieval
+```
+
+For a fresh clone, first run:
 
 ```powershell
 git clone https://github.com/rayme11/smartops-ai.git
 Set-Location smartops-ai
-git switch -c chapter-1.1-local-foundations
+git switch main
+git pull --ff-only
+git switch -c phase-2-retrieval-and-tools
+git switch -c chapter-2.1-local-retrieval
 ```
 
-**Bash (macOS/Linux)**
+### Continue within a phase
 
-```bash
-git clone https://github.com/rayme11/smartops-ai.git
-cd smartops-ai
-git switch -c chapter-1.1-local-foundations
-```
-
-### Start a later chapter after merging the previous pull request
-
-Change the branch name to the chapter you are beginning. Do not create the next chapter from an unmerged branch unless you intentionally want stacked pull requests.
+After a chapter is complete, commit and push its branch, then merge it into the phase integration branch. Start the next chapter from the updated integration branch:
 
 **PowerShell**
 
 ```powershell
-git switch main
+git switch phase-2-retrieval-and-tools
 git pull --ff-only
-git switch -c chapter-1.2-java-health
+git merge --ff-only chapter-2.1-local-retrieval
+git push origin phase-2-retrieval-and-tools
+git switch -c chapter-2.2-grounded-rag
 ```
 
-**Bash (macOS/Linux)**
+If using pull requests, target the phase integration branch for chapter PRs.
 
-```bash
+### Complete a phase
+
+When all chapter branches in the phase have been merged and validated, merge the phase integration branch into `main`:
+
+```powershell
 git switch main
 git pull --ff-only
-git switch -c chapter-1.2-java-health
+git merge --ff-only phase-2-retrieval-and-tools
+git push origin main
 ```
 
-After completing the chapter, run its validation, commit the intended files, push the branch, and open a pull request. Merge the pull request before branching for the next chapter. If the branch already exists locally, use `git switch <branch-name>` instead of `git switch -c`.
+If a branch already exists locally, use `git switch <branch-name>` instead of `git switch -c`.
 
 ## Common local setup
 
