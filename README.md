@@ -36,7 +36,7 @@ Use the root tracker as the single progress source. Each chapter guide contains 
 
 - [X] 2.1 - Load mock tickets and runbooks into a local retrieval store - [Chapter guide](docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md)
 - [X] 2.2 - Add grounded RAG responses to Python - [Chapter guide](docs/chapters/phase-2-retrieval-and-tools/2.2-grounded-rag/README.md)
-- [ ] 2.3 - Add MCP tools and connect them to the agent workflow
+- [ ] 2.3 - Add MCP tools and connect them to the agent workflow (implementation and automated tests pass; live `/ask` smoke test pending) - [Chapter guide](docs/chapters/phase-2-retrieval-and-tools/2.3-mcp-tools/README.md)
 
 ### Phase 3 - Quality and evaluation
 
@@ -115,9 +115,9 @@ After a chapter is complete, commit and push its branch, then merge it into the 
 ```powershell
 git switch phase-2-retrieval-and-tools
 git pull --ff-only
-git merge --ff-only chapter-2.1-local-retrieval
+git merge --ff-only chapter-2.2-grounded-rag
 git push origin phase-2-retrieval-and-tools
-git switch -c chapter-2.2-grounded-rag
+git switch -c chapter-2.3-mcp-tools
 ```
 
 If using pull requests, target the phase integration branch for chapter PRs.

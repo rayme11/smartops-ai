@@ -1,5 +1,9 @@
+import re
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+
+from app.mcp_client import MCPToolCallFailed, lookup_incident
 
 from app.rag import (
     KnowledgeBaseUnavailable,
@@ -38,8 +42,17 @@ def health() -> HealthResponse:
 
 @app.post("/ask", response_model=AskResponse)
 def ask(request: AskRequest) -> AskResponse:
+    incident = None
+    match = re.search(r"\bINC-\d{4}\b", request.question, re.IGNORECASE)
+
+    if match:
+        try:
+            incident = lookup_incident(match.group(0))
+        except MCPToolCallFailed as exc:
+            raise HTTPException(status_code=502, detail=str(exc)) from exc
+
     try:
-        answer, sources = answer_question(request.question)
+        answer, sources = answer_question(request.question, incident)
     except (KnowledgeBaseUnavailable, ModelConfigurationError) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 

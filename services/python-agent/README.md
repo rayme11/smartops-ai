@@ -1,12 +1,13 @@
 # SmartOps Python Agent Service
 
-This folder hosts the Python FastAPI service. The hands-on implementation lessons are the [Chapter 1.3 guide](../../docs/chapters/phase-1-local-foundations/1.3-fastapi-java/README.md), [Chapter 2.1 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md), and [Chapter 2.2 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.2-grounded-rag/README.md).
+This folder hosts the Python FastAPI service. The hands-on implementation lessons are the [Chapter 1.3 guide](../../docs/chapters/phase-1-local-foundations/1.3-fastapi-java/README.md), [Chapter 2.1 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md), [Chapter 2.2 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.2-grounded-rag/README.md), and [Chapter 2.3 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.3-mcp-tools/README.md).
 
 ## Current API
 
-The Python application currently defines one route:
+The Python application currently defines two application routes:
 
 - `GET /health` returns `{"status":"UP","service":"smartops-python-agent"}`.
+- `POST /ask` retrieves local knowledge and generates an answer with source citations. Chapter 2.3 extends this flow with an MCP incident lookup when the question contains an incident ID.
 
 FastAPI also generates the interactive documentation at `/docs` and its OpenAPI schema at `/openapi.json`; these are framework-generated routes, not additional application endpoints.
 
@@ -32,13 +33,17 @@ Current Python service files:
 services/python-agent/
   app/
     __init__.py
+    ingest.py
     main.py
+    rag.py
   tests/
+    test_ingest.py
     test_main.py
+    test_rag.py
   requirements.txt
 ```
 
-The test file `tests/test_main.py` checks the health endpoint. Chapter 2.1 adds a separate ingestion test and instructions for loading the repository's sample tickets and runbooks into local ChromaDB.
+`tests/test_main.py` checks the health endpoint, `tests/test_ingest.py` covers local knowledge ingestion, and `tests/test_rag.py` covers the `/ask` API behavior. Chapter 2.3 adds the MCP client and a separate MCP server with its own tests.
 
 ## Chapter 2.1: local retrieval
 
@@ -47,6 +52,10 @@ Follow the [Chapter 2.1 guide](../../docs/chapters/phase-2-retrieval-and-tools/2
 ## Chapter 2.2: grounded RAG
 
 Follow the [Chapter 2.2 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.2-grounded-rag/README.md) to add a `POST /ask` endpoint that retrieves local ChromaDB records, generates an evidence-based answer with Gemini, and returns source citations. The guide keeps the API key in an ignored local `.env` file and tests the endpoint with a mocked answer function.
+
+## Chapter 2.3: MCP tools
+
+Follow the [Chapter 2.3 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.3-mcp-tools/README.md) to connect this agent to a local, read-only MCP incident lookup server. The MCP server runs separately on port `8001`; FastAPI remains on port `8000`.
 
 ## Install dependencies
 
