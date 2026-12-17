@@ -1,6 +1,6 @@
 # SmartOps Python Agent Service
 
-This folder hosts the Python FastAPI service. The hands-on implementation lessons are the [Chapter 1.3 guide](../../docs/chapters/phase-1-local-foundations/1.3-fastapi-java/README.md) and [Chapter 2.1 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md).
+This folder hosts the Python FastAPI service. The hands-on implementation lessons are the [Chapter 1.3 guide](../../docs/chapters/phase-1-local-foundations/1.3-fastapi-java/README.md), [Chapter 2.1 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md), and [Chapter 2.2 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.2-grounded-rag/README.md).
 
 ## Current API
 
@@ -43,6 +43,10 @@ The test file `tests/test_main.py` checks the health endpoint. Chapter 2.1 adds 
 ## Chapter 2.1: local retrieval
 
 Follow the [Chapter 2.1 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md) to create the ingestion script, install ChromaDB in the Python 3.14 `.venv314` environment, and load local knowledge into the ignored `.chroma` data folder.
+
+## Chapter 2.2: grounded RAG
+
+Follow the [Chapter 2.2 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.2-grounded-rag/README.md) to add a `POST /ask` endpoint that retrieves local ChromaDB records, generates an evidence-based answer with Gemini, and returns source citations. The guide keeps the API key in an ignored local `.env` file and tests the endpoint with a mocked answer function.
 
 ## Install dependencies
 

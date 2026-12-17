@@ -3,3 +3,5 @@ uvicorn[standard]
 httpx
 pytest
 chromadb
+google-genai
+python-dotenv
