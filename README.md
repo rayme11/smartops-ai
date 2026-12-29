@@ -36,7 +36,7 @@ Use the root tracker as the single progress source. Each chapter guide contains 
 
 - [X] 2.1 - Load mock tickets and runbooks into a local retrieval store - [Chapter guide](docs/chapters/phase-2-retrieval-and-tools/2.1-local-retrieval/README.md)
 - [X] 2.2 - Add grounded RAG responses to Python - [Chapter guide](docs/chapters/phase-2-retrieval-and-tools/2.2-grounded-rag/README.md)
-- [ ] 2.3 - Add MCP tools and connect them to the agent workflow (implementation and automated tests pass; live `/ask` smoke test pending) - [Chapter guide](docs/chapters/phase-2-retrieval-and-tools/2.3-mcp-tools/README.md)
+- [X] 2.3 - Add MCP tools and connect them to the agent workflow - [Chapter guide](docs/chapters/phase-2-retrieval-and-tools/2.3-mcp-tools/README.md)
 
 ### Phase 3 - Quality and evaluation
 
