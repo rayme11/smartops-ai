@@ -483,7 +483,7 @@ Run the MCP server tests from the repository root:
 
 ```powershell
 Set-Location .\services\mcp-server
-..\python-agent\.venv314\Scripts\python.exe -m pytest
+& ..\python-agent\.venv314\Scripts\python.exe -m pytest .\tests\test_server.py -v
 ```
 
 Run the Python agent tests:
