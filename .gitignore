@@ -2,3 +2,6 @@
 .venv/
 services/python-agent/.venv314/
 services/python-agent/.chroma/
+node_modules/
+playwright-report/
+test-results/

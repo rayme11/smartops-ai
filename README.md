@@ -40,7 +40,7 @@ Use the root tracker as the single progress source. Each chapter guide contains 
 
 ### Phase 3 - Quality and evaluation
 
-- [ ] 3.1 - Add Playwright API tests
+- [ ] 3.1 - Add Playwright API tests - [Chapter guide](docs/chapters/phase-3-quality-and-evaluation/3.1-playwright-api/README.md)
 - [ ] 3.2 - Add Playwright UI tests
 - [ ] 3.3 - Create DeepEval cases and evaluate response quality
 

@@ -57,6 +57,10 @@ Follow the [Chapter 2.2 guide](../../docs/chapters/phase-2-retrieval-and-tools/2
 
 Follow the [Chapter 2.3 guide](../../docs/chapters/phase-2-retrieval-and-tools/2.3-mcp-tools/README.md) to connect this agent to a local, read-only MCP incident lookup server. The MCP server runs separately on port `8001`; FastAPI remains on port `8000`.
 
+## Chapter 3.1: Playwright API tests
+
+Follow the [Chapter 3.1 guide](../../docs/chapters/phase-3-quality-and-evaluation/3.1-playwright-api/README.md) to exercise the running FastAPI and MCP services over HTTP. These tests use local sample data and do not call Gemini.
+
 ## Install dependencies
 
 From the repository root, change into this service directory and create a virtual environment. On Windows, use its `python.exe` directly for each command; this avoids PowerShell activation-policy errors and ensures packages install in `.venv`.
