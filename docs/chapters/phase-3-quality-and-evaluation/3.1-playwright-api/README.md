@@ -236,6 +236,54 @@ npm.cmd test
 
 Expected result: three tests pass. If one fails, check the Playwright output first, then the FastAPI terminal. For `mcp-error.spec.ts`, also check the MCP server terminal. Do not inspect or paste `.env` values into logs or chat.
 
+#### Google Drive workspace workaround
+
+If Windows opens **“Select an app to open this .js file”**, close the dialog; do not associate `.js` files with an app. Google Drive may have corrupted the generated Playwright launcher or package files in `node_modules`. Keep the test source in the Drive workspace, but install Playwright on the local C: drive once:
+
+```powershell
+$dependencyRoot = Join-Path $env:LOCALAPPDATA 'SmartOps\playwright-deps'
+npm.cmd install --prefix $dependencyRoot --no-save '@playwright/test@1.66.1'
+```
+
+Then, from the repository root, run the tests against the Drive files using the local installation. This temporarily renames the broken Drive `node_modules` folder and restores it afterward:
+
+```powershell
+$project = (Resolve-Path .\tests\playwright-api).Path
+$localModules = Join-Path $env:LOCALAPPDATA 'SmartOps\playwright-deps\node_modules'
+$projectModules = Join-Path $project 'node_modules'
+$backupModules = Join-Path $project 'node_modules.gdrive-broken'
+
+if (!(Test-Path (Join-Path $localModules '.bin\playwright.cmd'))) {
+  throw "Playwright is not installed under $localModules. Run the one-time install first."
+}
+if (Test-Path $backupModules) {
+  throw "Backup already exists at $backupModules; inspect it before continuing."
+}
+
+$oldNodePath = $env:NODE_PATH
+$movedModules = $false
+$testExitCode = 1
+try {
+  if (Test-Path $projectModules) {
+    Move-Item -LiteralPath $projectModules -Destination $backupModules
+    $movedModules = $true
+  }
+  $env:NODE_PATH = $localModules
+  & (Join-Path $localModules '.bin\playwright.cmd') test --config (Join-Path $project 'playwright.config.ts')
+  $testExitCode = $LASTEXITCODE
+} finally {
+  $env:NODE_PATH = $oldNodePath
+  if ($movedModules) {
+    Move-Item -LiteralPath $backupModules -Destination $projectModules
+  }
+}
+if ($testExitCode -ne 0) {
+  throw "Playwright exited with code $testExitCode."
+}
+```
+
+The version in the local install should match the version in `package-lock.json`. The normal `npm.cmd test` command works when `node_modules` is installed correctly; this workaround avoids using the damaged Drive copy.
+
 ### 4.7 Optional real-answer smoke test
 
 The regular test suite avoids Gemini. To manually verify the successful `/ask` flow with the known incident, keep both services running and send **one** request from another PowerShell terminal:
@@ -249,9 +297,9 @@ This real-answer smoke test requires `GEMINI_API_KEY`, contacts Gemini, and may 
 
 ## 5. Local testing checklist
 
-- `node --version` and `npm.cmd test -- --version` succeed.
+- `node --version` succeeds. On the Google Drive workspace, use the workaround in section 4.6 if the standard Playwright launcher is damaged.
 - MCP and FastAPI services are running on ports `8001` and `8000`.
-- `npm.cmd test` exits with code `0` and reports three passing tests.
+- The standard `npm.cmd test` or the section 4.6 workaround exits with code `0` and reports three passing tests.
 - `/health` returns the expected status and service name.
 - An empty `/ask` question returns `422`.
 - An unknown incident traverses the local MCP service and returns `502` without calling Gemini.
